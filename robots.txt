@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Allow: /landing-cap.html
+Disallow: /admin-cap.html
+Disallow: /*.bak$
+
+Sitemap: https://capsvdigital.github.io/cap-sv-digital/sitemap.xml

@@ -10,7 +10,9 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <meta name="app-version" content="2026-11-08-slate">
+<meta name="robots" content="noindex, nofollow">
 <title>Panel de Administración · CAP-SV-DIGITAL</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏍️</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -686,6 +688,9 @@ body{
       <button class="tb-btn tb-btn-ghost" onclick="irInicio()" title="Ir al portal principal sin cerrar sesión">
         <i class="fas fa-external-link-alt"></i> Portal
       </button>
+      <a href="dossier-validacion-expertos.html" target="_blank" class="tb-btn tb-btn-ghost" title="Abrir Dossier de Validación para Juicio de Expertos (PDF)">
+        <i class="fas fa-file-signature"></i> Dossier PDF
+      </a>
       <button class="tb-btn tb-btn-ghost" onclick="window.location.href='landing-cap.html#comunidad'" title="Moderar consejos del Muro Biker">
         <i class="fas fa-comments"></i> Muro
       </button>
@@ -1792,7 +1797,7 @@ function renderGraficos(codigos, pres, posts, deltas){
 }
 
 // ── MATEMÁTICAS E INFERENCIA ESTADÍSTICA ──
-var CORRECTAS = {c1:'C',c2:'B',c3:'C',c4:'A',c5:'B',c6:'A',c7:'C',c8:'B',c9:'B',c10:'B'};
+var CORRECTAS = {c1:'C',c2:'B',c3:'D',c4:'A',c5:'C',c6:'A',c7:'D',c8:'B',c9:'A',c10:'B'};
 var ITEM_TXT = {
   c1:'Edad mínima de acompañante (10 años)', c2:'Prioridad de paso en redomas', c3:'Adelantar entre canales',
   c4:'Señal reglamentaria de PARE', c5:'Distribución frenada de emergencia', c6:'Puntos ciegos de vehículos pesados',
