@@ -2087,16 +2087,6 @@ a, button, label, select, input, textarea {
             <textarea id="commTexto" class="comm-textarea" placeholder="Ej: En lluvia por la Av. Germania bajen la velocidad y no toquen el freno delantero de golpe..." maxlength="220"></textarea>
           </div>
 
-          <!-- Sugerencias rápidas -->
-          <div class="comm-input-group">
-            <label class="comm-input-label" style="font-size:0.68rem;">Sugerencias rápidas:</label>
-            <div class="comm-pills">
-              <button type="button" class="comm-pill-btn" onclick="insertarSugerencia('¡El casco abrochado salva vidas, no lo lleven de adorno en el codo!')">🪖 Casco abrochado</button>
-              <button type="button" class="comm-pill-btn" onclick="insertarSugerencia('En lluvia reduzcan velocidad y mantengan el doble de distancia.')">Lluvia y frenos</button>
-              <button type="button" class="comm-pill-btn" onclick="insertarSugerencia('El celular guardado mientras ruedan, un segundo de descuido cuesta caro.')">Cero celular</button>
-            </div>
-          </div>
-
           <button type="button" class="comm-btn-submit" onclick="publicarComentario()">
             <i class="fas fa-paper-plane"></i> Publicar en el Muro
           </button>
@@ -2801,7 +2791,7 @@ var COMENTARIOS_DEFAULT = [
     autor: "Hermesrapid2/ muby",
     rol: "mototaxista",
     texto: "Tu vida es tu prioridad",
-    reacciones: { like: 2, dislike: 1 }
+    reacciones: { like: 2, dislike: 0 }
   },
   {
     id: "c_1794858580431",
@@ -2810,7 +2800,7 @@ var COMENTARIOS_DEFAULT = [
     autor: "AnaGod98",
     rol: "particular",
     texto: "Chicos si ven tierra en el camino, sepan que no deben ni frenar ni acelerar bruscamente porque se van a caer 🥲",
-    reacciones: { like: 2, dislike: 2 }
+    reacciones: { like: 2, dislike: 0 }
   },
   {
     id: "c_1794856379716",
@@ -2819,7 +2809,7 @@ var COMENTARIOS_DEFAULT = [
     autor: "Motopirueta",
     rol: "mototaxista",
     texto: "Si no nos mata un accidente nos mata el calor en esta ciudad",
-    reacciones: { like: 2, dislike: 1 }
+    reacciones: { like: 2, dislike: 0 }
   }
 ];
 
@@ -2842,6 +2832,10 @@ function formatearFechaComentario(f){
 
 function cargarComentariosLocales(){
   try {
+    if (!localStorage.getItem('cap_muro_v2_reales')) {
+      localStorage.removeItem('cap_muro_comentarios');
+      localStorage.setItem('cap_muro_v2_reales', '1');
+    }
     var guardados = JSON.parse(localStorage.getItem('cap_muro_comentarios') || '[]');
     if (guardados && Array.isArray(guardados) && guardados.length > 0) {
       // Filtrar bots pero mantener comentarios reales de la comunidad
@@ -2943,9 +2937,9 @@ function renderizarFeedComentarios(){
     var rolClass = c.rol === 'delivery' ? 'role-delivery' : (c.rol === 'particular' ? 'role-particular' : 'role-moto');
     var rolLabel = c.rol === 'delivery' ? 'Delivery' : (c.rol === 'particular' ? 'Particular' : 'Mototaxista');
 
-    // Manejo de reacciones exclusivamente Like y Dislike
-    var rLike = (c.reacciones && (c.reacciones.like !== undefined ? c.reacciones.like : c.reacciones.moto)) || 0;
-    var rDislike = (c.reacciones && c.reacciones.dislike !== undefined) ? c.reacciones.dislike : 0;
+    // Manejo de reacciones reales: exclusivamente Like y Dislike
+    var rLike = (c.reacciones && parseInt(c.reacciones.like, 10)) || 0;
+    var rDislike = (c.reacciones && parseInt(c.reacciones.dislike, 10)) || 0;
 
     var kLike = 'cap_react_' + c.id + '_like';
     var kDislike = 'cap_react_' + c.id + '_dislike';
@@ -2979,16 +2973,6 @@ function renderizarFeedComentarios(){
           + '</div>';
   });
   feed.innerHTML = html;
-}
-
-function insertarSugerencia(txt){
-  var textarea = document.getElementById('commTexto');
-  if(textarea){
-    textarea.value = txt;
-    textarea.focus();
-    var fb = document.getElementById('commFeedback');
-    if(fb) fb.style.display = 'none';
-  }
 }
 
 function publicarComentario(){
@@ -3038,7 +3022,7 @@ function publicarComentario(){
     texto: texto,
     fecha: dia + '/' + mes + '/' + anio,
     hora: hoy.toLocaleTimeString('es-VE', {hour: '2-digit', minute:'2-digit'}),
-    reacciones: { like: 1, dislike: 0 }
+    reacciones: { like: 0, dislike: 0 }
   };
 
   // Optimistic UI: Mostrar de inmediato en pantalla
