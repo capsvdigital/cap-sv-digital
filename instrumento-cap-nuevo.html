@@ -149,6 +149,7 @@ body{
 
 /* ── FORMULARIO (oculto hasta consentir) ── */
 #formWrapper{display:none;}
+#formWrapper.visible{display:block;}
 
 /* ── BARRA DE PROGRESO ── */
 .progress-bar-sticky{
@@ -2060,7 +2061,114 @@ He leído y comprendido la información anterior. Declaro tener 18 años o más,
     </div>
   </div><!-- /section V -->
 
-  
+  <!-- ── FOOTER DEL FORMULARIO ── -->
+  <div class="form-footer">
+    <button type="button" class="btn-action btn-ghost" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+      <i class="fas fa-arrow-up"></i> Inicio
+    </button>
+    <div class="footer-info">
+      <div class="f-count" id="footerCount">0 / 37</div>
+      <p>ítems respondidos</p>
+    </div>
+    <button type="button" class="btn-action btn-primary" onclick="submitForm()">
+      <i class="fas fa-paper-plane"></i> Ver resultados
+    </button>
+  </div>
+
+  </div><!-- /inner pad -->
+  </form>
+
+  <!-- ── FOOTER INSTITUCIONAL ── -->
+  <footer class="inst-footer">
+    <div class="inst-footer-grid">
+      <div class="inst-footer-sec">
+        <h4><i class="fas fa-graduation-cap"></i> Contexto Académico</h4>
+        <p><i class="fas fa-book"></i> Investigación de Pregrado</p>
+        <p><i class="fas fa-university"></i> Universidad de Oriente · Núcleo Bolívar</p>
+        <p><i class="fas fa-stethoscope"></i> Departamento de Enfermería</p>
+      </div>
+      <div class="inst-footer-sec">
+        <h4><i class="fas fa-map-marker-alt"></i> Muestra</h4>
+        <p><i class="fas fa-map-pin"></i> Ciudad Bolívar, Estado Bolívar</p>
+        <p><i class="fas fa-motorcycle"></i> Mototaxistas y delivery activos</p>
+        <p><i class="fas fa-calendar-alt"></i> Período: 2026</p>
+      </div>
+      <div class="inst-footer-sec">
+        <h4><i class="fas fa-flask"></i> Diseño Metodológico</h4>
+        <p><i class="fas fa-cogs"></i> Diseño Pre-experimental</p>
+        <p><i class="fas fa-chart-line"></i> Pre / Post test</p>
+        <p><i class="fas fa-calculator"></i> Análisis estadístico inferencial</p>
+      </div>
+    </div>
+    <hr class="inst-footer-sep">
+    <div class="inst-authors-box">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/4/41/Logo_UDO.svg" alt="UDO" class="inst-udo-logo">
+      <div class="inst-authors-info">
+        <div class="inst-authors-label">Investigadoras Principales</div>
+        <div class="inst-authors-names">Meredith La Torraca &amp; Ana Carolina González</div>
+        <div class="inst-authors-dept">Escuela de Ciencias de la Salud "Dr. Francisco Battistini Casalta" · Depto. Enfermería</div>
+        <div class="inst-authors-tutor"><i class="fas fa-chalkboard-teacher"></i> Tutor Académico: Prof. Norsol Mata</div>
+      </div>
+    </div>
+    <p class="inst-copyright">© 2026 Código Biker · CAP-SV-DIGITAL · Instrumento de Seguridad Vial · Universidad de Oriente · Venezuela</p>
+  </footer>
+
+</div><!-- /formWrapper -->
+
+<!-- ══════════════════ MODAL INCOMPLETO ══════════════════ -->
+<div class="incomplete-overlay" id="incompleteModal">
+  <div class="incomplete-card">
+    <div class="incomplete-header">
+      <div class="incomplete-icon"><i class="fas fa-exclamation-triangle"></i></div>
+      <div>
+        <div class="incomplete-title">Cuestionario incompleto</div>
+        <div class="incomplete-subtitle">Responde todas las preguntas antes de enviar</div>
+      </div>
+    </div>
+    <div class="missing-list" id="missingList"></div>
+    <div style="display:flex;gap:10px;justify-content:center;">
+      <button class="btn-action btn-ghost" onclick="cerrarIncompleto()" style="font-size:0.88rem;padding:10px 20px;">
+        <i class="fas fa-times"></i> Cerrar
+      </button>
+      <button class="btn-action btn-primary" onclick="irAPrimeraPendiente()" style="font-size:0.88rem;padding:10px 20px;">
+        <i class="fas fa-arrow-right"></i> Ir a la primera pendiente
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ MODAL RESULTADOS ══════════════════ -->
+<div class="modal-overlay" id="resultModal">
+  <div class="modal-card">
+    <div class="modal-ring">
+      <div class="modal-score" id="mScore">—</div>
+      <div class="modal-max">/ 10 pts</div>
+    </div>
+    <div class="modal-level" id="mLevel">—</div>
+    <div class="modal-desc" id="mDesc">—</div>
+    <div class="modal-breakdown">
+      <div class="bk-item"><div class="bk-lbl">Correctas</div><div class="bk-val" id="bkCorrectas">—</div></div>
+      <div class="bk-item"><div class="bk-lbl">Incorrectas</div><div class="bk-val" id="bkIncorrectas">—</div></div>
+      <div class="bk-item"><div class="bk-lbl">Porcentaje</div><div class="bk-val" id="bkPct">—</div></div>
+    </div>
+    <div class="modal-actions" id="modalAcciones">
+      <button class="btn-action btn-ghost" onclick="document.getElementById('resultModal').classList.remove('show')">
+        <i class="fas fa-edit"></i> Revisar
+      </button>
+      <button class="btn-action btn-primary" onclick="imprimirResultados()">
+        <i class="fas fa-print"></i> Imprimir
+      </button>
+      <button class="btn-action btn-primary" onclick="enviarYExportar()">
+        <i class="fas fa-paper-plane"></i> Enviar
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- iframe oculto para envío a Sheets -->
+<iframe name="_sheetsFrame" id="_sheetsFrame" style="display:none;"></iframe>
+</div><!-- /page-wrap -->
+
   <script>
 // ══════════════════════════════════════════
 // CONFIG
@@ -2115,6 +2223,7 @@ function habilitarFormulario() {
   if (!document.getElementById('consentCheck').checked) return;
   document.getElementById('consentGate').style.display = 'none';
   const fw = document.getElementById('formWrapper');
+  fw.style.display = 'block';
   fw.classList.add('visible');
   fw.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
